@@ -293,6 +293,32 @@ h1 {
   color: rgba(195, 203, 184, 0.42);
 }
 
+.card .stat {
+  margin: 12px 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: rgba(195, 203, 184, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+/* built cards: staged entrance (box color, logo denoise, title) */
+.cards .card:nth-child(1) { --d: 0s; }
+.cards .card:nth-child(2) { --d: 0.14s; }
+.cards .card:nth-child(3) { --d: 0.28s; }
+.cards .card:nth-child(4) { --d: 0.42s; }
+.js .built:not(.vis) .card { background: transparent; border-color: transparent; }
+.js .built:not(.vis) .card .logo { opacity: 0; filter: blur(14px); }
+.js .built:not(.vis) .card h3 { opacity: 0; }
+.js .built.vis .card { animation: cardIn 0.7s ease backwards; animation-delay: var(--d); }
+.js .built.vis .card .logo { animation: logoIn 0.9s ease backwards; animation-delay: calc(var(--d) + 0.18s); }
+.js .built.vis .card h3 { animation: fadeIn 0.6s ease backwards; animation-delay: calc(var(--d) + 0.34s); }
+@keyframes cardIn { from { background: transparent; border-color: transparent; } }
+@keyframes logoIn { from { opacity: 0; filter: blur(14px); } }
+@keyframes fadeIn { from { opacity: 0; } }
+
 /* ---- publications ---- */
 .yr {
   margin: 44px 0 0;
@@ -409,6 +435,8 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .js .fx-text, .js .rise, .js .sec { opacity: 1 !important; transform: none !important; animation: none; transition: none; }
   .js .rail.rise { transform: translateY(-50%) !important; }
+  .js .built .card, .js .built .card .logo, .js .built .card h3 { animation: none !important; opacity: 1 !important; filter: none !important; }
+  .js .built:not(.vis) .card { background: rgba(40, 65, 57, 0.10); border-color: rgba(248, 215, 148, 0.09); }
   canvas#fx { display: none; }
   html { scroll-behavior: auto; }
 }
@@ -466,18 +494,19 @@ footer {
     <article class="card">
       <img class="logo" src="assets/logo-cactus.png" alt="Cactus Compute" />
       <h3>Cactus Hybrid</h3>
-      <p class="desc">post-trained models that know when they&rsquo;re wrong and ask the cloud</p>
+      <p class="desc">post-trained models that know when they&rsquo;re wrong</p>
       <p class="links">
         <a href="https://cactuscompute.com/hybrid" aria-label="site" title="site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" /></svg></a>
         <a href="https://github.com/cactus-compute/cactus-hybrid" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg></a>
         <a href="https://huggingface.co/Cactus-Compute/gemma-4-e2b-it-hybrid" aria-label="hugging face" title="hugging face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624" /></svg></a>
       </p>
+      <p class="stat"><span id="sv-cactus-dl" title="hugging face downloads">&darr; &mdash;</span><span id="sv-cactus-st" title="github stars">&starf; &mdash;</span></p>
       <p class="when">july 2026</p>
     </article>
     <article class="card">
       <img class="logo" src="assets/logo-bruin.png" alt="Bruin AI" />
       <h3>Bruin AI</h3>
-      <p class="desc">UCLA&rsquo;s premier AI organization · student-led nonprofit</p>
+      <p class="desc">UCLA&rsquo;s premier AI organization · nonprofit</p>
       <p class="links">
         <a href="https://bruinai.org/" aria-label="site" title="site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" /></svg></a>
       </p>
@@ -491,15 +520,17 @@ footer {
         <a href="https://ammesatyajit.github.io/hourglass/" aria-label="site" title="site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" /></svg></a>
         <a href="https://github.com/ammesatyajit/hourglass" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg></a>
       </p>
+      <p class="stat"><span id="sv-hg-dl" title="downloads">&darr; &mdash;</span></p>
       <p class="when">2026 · ongoing</p>
     </article>
     <article class="card">
       <img class="logo" src="assets/logo-videobert.png" alt="VideoBERT" />
       <h3>VideoBERT</h3>
-      <p class="desc">reproduction of the VideoBERT paper for video prediction · 135★</p>
+      <p class="desc">reproduction of the VideoBERT paper</p>
       <p class="links">
         <a href="https://github.com/ammesatyajit/VideoBERT" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg></a>
       </p>
+      <p class="stat"><span id="sv-vb-st" title="github stars">&starf; &mdash;</span></p>
       <p class="when">2020</p>
     </article>
   </div>
@@ -832,6 +863,64 @@ footer {
       secs.forEach(function (s) { io.observe(s); });
     } else { showAll(); }
   } catch (e) { showAll(); }
+})();
+
+/* live card stats: fetch, then diffuse the digits in */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function fmt(n) {
+    if (n == null || isNaN(n)) return null;
+    if (n >= 10000) return Math.round(n / 1000) + "k";
+    if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "k";
+    return String(n);
+  }
+  function diffuse(el, pre, text) {
+    if (reduce) { el.textContent = pre + text; return; }
+    var frames = 14, i = 0;
+    (function tick() {
+      i++;
+      var done = Math.floor((i / frames) * text.length), out = "";
+      for (var j = 0; j < text.length; j++) {
+        out += (j < done || !/[0-9]/.test(text[j])) ? text[j] : String((Math.random() * 10) | 0);
+      }
+      el.textContent = pre + out;
+      if (i < frames) setTimeout(tick, 55);
+    })();
+  }
+  var jobs = [
+    { id: "sv-cactus-dl", pre: "↓ ", url: "https://huggingface.co/api/models/Cactus-Compute/gemma-4-e2b-it-hybrid",
+      pick: function (d) { return d.downloads; } },
+    { id: "sv-cactus-st", pre: "★ ", url: "https://api.github.com/repos/cactus-compute/cactus-hybrid",
+      pick: function (d) { return d.stargazers_count; } },
+    { id: "sv-hg-dl", pre: "↓ ", url: "https://hourglass-downloads.ammesatyajit.workers.dev/stats",
+      pick: function (d) { return d.totals && d.totals.freshDownloads; } },
+    { id: "sv-vb-st", pre: "★ ", url: "https://api.github.com/repos/ammesatyajit/VideoBERT",
+      pick: function (d) { return d.stargazers_count; } },
+  ];
+  var visible = false, queue = [];
+  function show(job, text) { visible ? diffuse(job.el, job.pre, text) : queue.push([job, text]); }
+  jobs.forEach(function (job) {
+    job.el = document.getElementById(job.id);
+    if (!job.el || !window.fetch) return;
+    fetch(job.url).then(function (r) { return r.json(); }).then(function (d) {
+      var v = fmt(job.pick(d));
+      if (v != null) show(job, v);
+    }).catch(function () {});
+  });
+  var work = document.getElementById("work");
+  function arm() {
+    if (visible) return;
+    visible = true;
+    queue.forEach(function (q) { diffuse(q[0].el, q[0].pre, q[1]); });
+    queue = [];
+  }
+  if ("IntersectionObserver" in window && work) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { arm(); io.disconnect(); } });
+    }, { threshold: 0.2 });
+    io.observe(work);
+    setTimeout(arm, 6000); /* failsafe, matches section reveal failsafe */
+  } else { arm(); }
 })();
 </script>
 </body>
