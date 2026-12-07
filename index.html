@@ -378,6 +378,8 @@ footer {
 /* during the diffusion pass, the real pixels wait underneath */
 .js .fx-text { opacity: 0; }
 .js .revealed .fx-text { opacity: 1; animation: none; transition: opacity 0.3s ease; }
+/* tail replay: hide only the hero text, leave topbar/rail alone */
+.js .replay .fx-text { opacity: 0 !important; transition: none !important; }
 /* failsafe: if the animation never runs, surface everything anyway */
 .js .fx-text { animation: failsafe 0s 5s forwards; }
 @keyframes failsafe { to { opacity: 1; transform: none; } }
@@ -715,7 +717,7 @@ footer {
   var canvas = document.getElementById("fx");
   var portrait = document.getElementById("portrait");
 
-  function revealNow() { document.body.classList.add("revealed"); canvas.style.opacity = "0"; }
+  function revealNow() { document.body.classList.add("revealed"); document.body.classList.remove("replay"); canvas.style.opacity = "0"; }
   if (reduced || !canvas.getContext) { revealNow(); return; }
 
   var PALETTE = ["#284139", "#4f6350", "#b86830", "#f8d794", "#c3cbb8"].map(function (h) {
@@ -835,7 +837,9 @@ footer {
     if (running) return;
     var s0 = (typeof fromStep === "number" && fromStep > 0) ? Math.min(fromStep, STEPS - 1) : 0;
     try {
-      document.body.classList.remove("revealed");
+      /* a tail replay keeps the topbar and rail in place; only the hero text re-noises */
+      if (s0 > 0) document.body.classList.add("replay");
+      else document.body.classList.remove("revealed");
       canvas.style.transition = "none";
       canvas.style.opacity = "1";
       void canvas.offsetWidth; // flush so the fade-out transition doesn't swallow the jump to 1
@@ -985,7 +989,8 @@ footer {
       cells.push({
         x: gx * cell, y: gy * cell,
         t: d + Math.random() * 0.26,
-        a: (0.03 + Math.random() * 0.08) * (1 - d * 0.45),
+        /* opacity falls off with radius, plus a little noise so it isn't strictly linear */
+        a: Math.max(0.006, 0.015 + 0.095 * Math.max(0, 1 - d * 0.85) + (Math.random() - 0.5) * 0.03),
         c: r < 0.2 ? "184, 104, 48" : (r < 0.38 ? "96, 132, 112" : "248, 215, 148")
       });
     }
