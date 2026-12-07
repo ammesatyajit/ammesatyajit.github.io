@@ -79,7 +79,10 @@ a:focus-visible { outline: 2px solid var(--lapis); outline-offset: 4px; border-r
 }
 .mark:hover { color: var(--cream); }
 .tabs a {
-  margin-left: clamp(14px, 2.6vw, 26px);
+  display: inline-block;
+  padding: 14px 10px;
+  margin: -14px -10px;
+  margin-left: calc(clamp(14px, 2.6vw, 26px) - 10px);
   font-size: 15px;
   letter-spacing: 0.16em;
   color: var(--fog);
@@ -141,6 +144,17 @@ h1 {
   line-height: 1.55;
   color: var(--fog);
 }
+.say { margin: 18px 0 0; }
+.say a {
+  display: inline-block;
+  padding: 10px 0;
+  margin: -10px 0;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: rgba(248, 215, 148, 0.7);
+  transition: color 0.18s ease;
+}
+.say a:hover { color: var(--cream); }
 /* ---- social icon rail, pinned left ---- */
 .rail {
   position: fixed;
@@ -282,9 +296,9 @@ h1 {
 .card .logo { height: 46px; width: auto; margin-bottom: 14px; }
 .card h3 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0; color: rgba(248, 215, 148, 0.92); }
 .card .desc { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; letter-spacing: 0.03em; color: rgba(195, 203, 184, 0.55); }
-.card .links { justify-content: center; margin-top: 14px; gap: 15px; }
+.card .links { justify-content: center; margin-top: 2px; gap: 2px; }
 .card .links a {
-  padding: 0;
+  padding: 12px;
   border: 0;
   border-radius: 0;
   background: none;
@@ -416,13 +430,34 @@ footer {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--fog);
-  opacity: 0.42;
+  opacity: 0.6;
+  padding: 12px 10px;
+  margin: -12px -10px;
   transition: opacity 0.3s, color 0.3s steps(5);
 }
 .fil button:hover { opacity: 0.75; }
 .fil button.on { color: var(--cream); opacity: 1; }
 #research.ffa .pubs li:not(.fa) { display: none; }
 #research.ffa .yr.nf, #research.ffa .yr.nf + .pubs { display: none; }
+
+/* below ~1130px the fixed rail would overlap centered content (sections clear it
+   only from ~1130px up), so it joins the flow as a horizontal row */
+@media (max-width: 1130px) {
+  .rail {
+    position: static;
+    transform: none;
+    flex-direction: row;
+    gap: 6px;
+    margin-top: 40px;
+  }
+  .rail::before, .rail::after { width: 20px; height: 1px; align-self: center; }
+  .rail::before { background: linear-gradient(to right, transparent, rgba(79, 99, 80, 0.75)); }
+  .rail::after { background: linear-gradient(to left, transparent, rgba(79, 99, 80, 0.75)); }
+  .rail a { width: 44px; height: 44px; }
+  .rail a:hover { transform: translateY(-3px); }
+  .js .rail.rise { transform: translateY(10px); }
+  .js .revealed .rail.rise { transform: none; }
+}
 
 @media (max-width: 760px) {
   .hero { padding: 108px 24px 52px; }
@@ -446,19 +481,8 @@ footer {
   .text { text-align: center; }
   .portrait { width: 132px; height: 132px; }
   h1 { font-size: clamp(30px, 8.6vw, 48px); }
-  .rail {
-    position: static;
-    transform: none;
-    flex-direction: row;
-    gap: 14px;
-    margin-top: 40px;
-  }
-  .rail::before, .rail::after { width: 44px; height: 1px; align-self: center; }
-  .rail::before { background: linear-gradient(to right, transparent, rgba(79, 99, 80, 0.75)); }
-  .rail::after { background: linear-gradient(to left, transparent, rgba(79, 99, 80, 0.75)); }
-  .rail a:hover { transform: translateY(-3px); }
-  .js .rail.rise { transform: translateY(10px); }
-  .js .revealed .rail.rise { transform: none; }
+  .tagline { text-align: left; }
+  .say { text-align: left; }
   .sec { padding: 56px 20px; }
   .tabs a { font-size: 13px; letter-spacing: 0.12em; }
 }
@@ -470,7 +494,7 @@ footer {
   canvas#fx { display: none; }
   html { scroll-behavior: auto; }
 }
-@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+@media (prefers-reduced-motion: reduce) and (max-width: 1130px) {
   .js .rail.rise { transform: none !important; }
 }
 </style>
@@ -493,6 +517,7 @@ footer {
     <div class="text">
       <h1 class="fx-text" id="name" title="↻ resample">Satyajit Kumar</h1>
       <p class="tagline fx-text" id="tagline">I'm an ML researcher who's been in the field for seven years. My current interests are post-training optimization, signal processing for BCIs, and mech interp. Back in high school, before LLMs, I wrote about various AI techniques. On the side, I surf, fold origami, and mix songs on Spotify.</p>
+      <p class="say fx-text"><a href="mailto:ammesatyajit@gmail.com">send satyajit a message →</a></p>
     </div>
   </main>
 
@@ -575,51 +600,51 @@ footer {
   <h3 class="yr">2026</h3>
   <ol class="pubs">
     <li class="fa"><div class="pub">
-      <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
+      <a class="pub-img" href="https://openreview.net/forum?id=I02VQSYShw" aria-hidden="true" tabindex="-1">
         <img src="assets/paper-hidra.png" alt="" loading="lazy" />
       </a>
       <div>
-        <p class="t"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">HiDRA: A Blazing Fast LM-Head Replacement</a></p>
+        <p class="t"><a href="https://openreview.net/forum?id=I02VQSYShw">HiDRA: A Blazing Fast LM-Head Replacement</a></p>
         <p class="m">first author · Workshop on Test-Time Updates @ ICLR, main track</p>
         <p class="d">a drop-in replacement for the language-model head, built so vocabulary and weights can be updated at test time without slowing decoding down.</p>
       </div>
     </div></li>
     <li class="fa"><div class="pub">
-      <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
+      <a class="pub-img" href="https://openreview.net/forum?id=CLQRlplbRP" aria-hidden="true" tabindex="-1">
         <img src="assets/paper-agents.png" alt="" loading="lazy" />
       </a>
       <div>
-        <p class="t"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">What Should Coding Agents Remember? Selective Retrieval of Validated Repair Experience</a></p>
+        <p class="t"><a href="https://openreview.net/forum?id=CLQRlplbRP">What Should Coding Agents Remember? Selective Retrieval of Validated Repair Experience</a></p>
         <p class="m">co-first author (equal contribution) · NeurIPS</p>
         <p class="d">when should a coding agent reuse a past fix? retrieval that proposes validated repair episodes, verifies the best one — and abstains otherwise.</p>
       </div>
     </div></li>
     <li><div class="pub">
-      <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
+      <a class="pub-img" href="https://openreview.net/forum?id=yUIOXlBYtP" aria-hidden="true" tabindex="-1">
         <img src="assets/paper-tace.png" alt="" loading="lazy" />
       </a>
       <div>
-        <p class="t"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">TACE: Token-Aware Chunked Encoding</a></p>
+        <p class="t"><a href="https://openreview.net/forum?id=yUIOXlBYtP">TACE: Token-Aware Chunked Encoding</a></p>
         <p class="m">New Frontiers in Associative Memories @ ICLR</p>
         <p class="d">encoding long inputs in chunks that stay aware of token structure, for memory that scales.</p>
       </div>
     </div></li>
     <li><div class="pub">
-      <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
+      <a class="pub-img" href="https://arxiv.org/abs/2607.18363" aria-hidden="true" tabindex="-1">
         <img src="assets/paper-attnonly.png" alt="" loading="lazy" />
       </a>
       <div>
-        <p class="t"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">A Controlled Study of Attention-Only Transformers</a></p>
+        <p class="t"><a href="https://arxiv.org/abs/2607.18363">A Controlled Study of Attention-Only Transformers</a></p>
         <p class="m">arXiv</p>
         <p class="d">delete the feed-forward network and match parameters, FLOPs and depth: at matched parameter count the gap nearly vanishes — attention does the rest.</p>
       </div>
     </div></li>
     <li><div class="pub">
-      <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
+      <a class="pub-img" href="https://openreview.net/forum?id=Q6FcVpI1SO" aria-hidden="true" tabindex="-1">
         <img src="assets/paper-quant.png" alt="" loading="lazy" />
       </a>
       <div>
-        <p class="t"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">Whole-Model Quantization Below 4 Bits Per Weight for On-Device Multimodal Models</a></p>
+        <p class="t"><a href="https://openreview.net/forum?id=Q6FcVpI1SO">Whole-Model Quantization Below 4 Bits Per Weight for On-Device Multimodal Models</a></p>
         <p class="m">NeurIPS</p>
         <p class="d">pushing every weight of an on-device multimodal model below 4 bits, nothing left in high precision.</p>
       </div>
@@ -639,11 +664,11 @@ footer {
   <h3 class="yr">2025</h3>
   <ol class="pubs">
     <li class="fa"><div class="pub">
-      <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
+      <a class="pub-img" href="https://doi.org/10.1371/journal.pdig.0001093" aria-hidden="true" tabindex="-1">
         <img src="assets/paper-longcovid.png" alt="" loading="lazy" />
       </a>
       <div>
-        <p class="t"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">Longitudinal wearable sensor data enhance precision of Long COVID detection</a></p>
+        <p class="t"><a href="https://doi.org/10.1371/journal.pdig.0001093">Longitudinal wearable sensor data enhance precision of Long COVID detection</a></p>
         <p class="m">co-first author · PLOS Digital Health</p>
         <p class="d">week-by-week heart-rate and step data from wearables, paired with symptom surveys, sharpen detection of Long COVID.</p>
       </div>
@@ -653,11 +678,11 @@ footer {
   <h3 class="yr">2022</h3>
   <ol class="pubs">
     <li class="fa"><div class="pub">
-      <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
+      <a class="pub-img" href="https://arxiv.org/abs/2208.14023" aria-hidden="true" tabindex="-1">
         <img src="assets/paper-somoformer.png" alt="" loading="lazy" />
       </a>
       <div>
-        <p class="t"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">Somoformer: Multi-person Pose Forecasting with Transformers</a></p>
+        <p class="t"><a href="https://arxiv.org/abs/2208.14023">Somoformer: Multi-person Pose Forecasting with Transformers</a></p>
         <p class="m">co-author (core contributions) · arXiv · 36 citations</p>
         <p class="d">one transformer forecasts motion for everyone in the scene at once, learning the social interaction between people instead of predicting each alone.</p>
       </div>
@@ -682,7 +707,7 @@ footer {
     </div></li>
   </ol>
 
-  <p class="more"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">all publications →</a><a href="https://openreview.net/profile?id=~Satyajit_Kumar1">openreview →</a></p>
+  <p class="more"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=eqvXWmgAAAAJ">all publications →</a><a href="https://openreview.net/profile?id=~Satyajit_Kumar1">openreview →</a></p>
 </section>
 
 <section class="sec" id="writing">
