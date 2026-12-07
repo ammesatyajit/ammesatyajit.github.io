@@ -112,6 +112,7 @@ canvas#fx {
   transition: opacity 0.45s ease;
 }
 .portrait {
+  cursor: pointer;
   flex-shrink: 0;
   width: clamp(150px, 20vw, 210px);
   height: clamp(150px, 20vw, 210px);
@@ -830,8 +831,9 @@ footer {
     };
   }
 
-  function run() {
+  function run(fromStep) {
     if (running) return;
+    var s0 = (typeof fromStep === "number" && fromStep > 0) ? Math.min(fromStep, STEPS - 1) : 0;
     try {
       document.body.classList.remove("revealed");
       canvas.style.transition = "none";
@@ -840,7 +842,7 @@ footer {
       canvas.style.transition = "";
       buildMask();
       running = true;
-      requestAnimationFrame(frame(performance.now()));
+      requestAnimationFrame(frame(performance.now() - s0 * STEP_MS));
     } catch (e) { running = false; revealNow(); }
   }
 
@@ -855,7 +857,10 @@ footer {
   Promise.all(ready).then(kickoff);
   setTimeout(kickoff, 2000); // don't wait forever on slow loads
 
-  document.getElementById("name").addEventListener("click", run);
+  // click replay: just the last few denoising steps
+  function replayTail() { run(STEPS - 3); }
+  document.getElementById("name").addEventListener("click", replayTail);
+  portrait.addEventListener("click", replayTail);
 })();
 
 // sections drift in as they enter the viewport
