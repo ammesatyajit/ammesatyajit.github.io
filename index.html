@@ -273,7 +273,7 @@ h1 {
 .card.pix > *:not(canvas) { opacity: 0 !important; }
 .card canvas.veil { z-index: 3; }
 /* once diffused in, text stays bright */
-.card h3, .card .desc, .card .when, .card .stat, .card .links a { transition: color 0.5s steps(5); }
+.card h3, .card .desc, .card .when, .card .stat, .card .links a { transition: color 0.33s steps(5); }
 .card.lit h3 { color: var(--cream); }
 .card.lit .desc { color: rgba(195, 203, 184, 0.82); }
 .card.lit .links a { color: rgba(248, 215, 148, 0.85); }
@@ -318,13 +318,13 @@ h1 {
 
 /* built cards: staged entrance (box color, logo denoise, title) */
 .cards .card:nth-child(1) { --d: 0s; }
-.cards .card:nth-child(2) { --d: 0.14s; }
-.cards .card:nth-child(3) { --d: 0.28s; }
-.cards .card:nth-child(4) { --d: 0.42s; }
+.cards .card:nth-child(2) { --d: 0.09s; }
+.cards .card:nth-child(3) { --d: 0.19s; }
+.cards .card:nth-child(4) { --d: 0.28s; }
 .js .built:not(.vis) .card .logo { opacity: 0; filter: blur(14px); }
 .js .built:not(.vis) .card h3 { opacity: 0; }
-.js .built.vis .card .logo { animation: logoIn 0.9s ease backwards; animation-delay: calc(var(--d) + 0.18s); }
-.js .built.vis .card h3 { animation: fadeIn 0.6s ease backwards; animation-delay: calc(var(--d) + 0.34s); }
+.js .built.vis .card .logo { animation: logoIn 0.6s ease backwards; animation-delay: calc(var(--d) + 0.12s); }
+.js .built.vis .card h3 { animation: fadeIn 0.4s ease backwards; animation-delay: calc(var(--d) + 0.23s); }
 @keyframes logoIn { from { opacity: 0; filter: blur(14px); } }
 @keyframes fadeIn { from { opacity: 0; } }
 
@@ -922,7 +922,7 @@ footer {
         out += (j < done || !/[0-9]/.test(text[j])) ? text[j] : String((Math.random() * 10) | 0);
       }
       el.textContent = pre + out;
-      if (i < frames) setTimeout(tick, 55);
+      if (i < frames) setTimeout(tick, 37);
     })();
   }
   var jobs = [
@@ -987,7 +987,7 @@ footer {
         else out += c;
       }
       el.textContent = out;
-      if (i < frames) setTimeout(tick, 50);
+      if (i < frames) setTimeout(tick, 33);
       else { el.textContent = text; delete el.dataset.busy; }
     })();
   }
@@ -1053,7 +1053,7 @@ footer {
       var frac = from + (GLOW_END - from) * (i / steps);
       drawGlow(g, frac, i < steps);
       if (i >= steps) { clearInterval(g.timer); g.timer = null; }
-    }, 55);
+    }, 37);
   }
 
   /* unlit cards sit as a downsampled, noisy render of themselves; hover denoises them */
@@ -1157,7 +1157,7 @@ footer {
         P.cv.style.display = "none";
         done && done();
       }
-    }, 70);
+    }, 47);
   }
 
   function light(card) {
