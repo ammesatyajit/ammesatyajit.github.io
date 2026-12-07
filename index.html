@@ -80,9 +80,9 @@ a:focus-visible { outline: 2px solid var(--lapis); outline-offset: 4px; border-r
 .mark:hover { color: var(--cream); }
 .tabs a {
   margin-left: clamp(14px, 2.6vw, 26px);
-  font-size: 12px;
+  font-size: 15px;
   letter-spacing: 0.16em;
-  color: rgba(195, 203, 184, 0.6);
+  color: var(--fog);
   transition: color 0.18s ease;
 }
 .tabs a:hover { color: var(--cream); }
@@ -405,14 +405,34 @@ footer {
 }
 .js .sec.vis { opacity: 1; transform: none; animation: none; }
 
+.fil { display: flex; gap: 20px; margin: 20px 0 -4px; }
+.fil button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fog);
+  opacity: 0.42;
+  transition: opacity 0.3s, color 0.3s steps(5);
+}
+.fil button:hover { opacity: 0.75; }
+.fil button.on { color: var(--cream); opacity: 1; }
+#research.ffa .pubs li:not(.fa) { display: none; }
+#research.ffa .yr.nf, #research.ffa .yr.nf + .pubs { display: none; }
+
 @media (max-width: 760px) {
   .hero { padding: 108px 24px 52px; }
   .cards {
     flex-wrap: nowrap;
     justify-content: flex-start;
-    margin: 26px -20px 0;
-    padding: 4px 20px 8px;
+    margin: -18px -20px -44px;
+    padding: 48px 20px 52px;
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scroll-padding-left: 20px;
     -webkit-overflow-scrolling: touch;
@@ -440,7 +460,7 @@ footer {
   .js .rail.rise { transform: translateY(10px); }
   .js .revealed .rail.rise { transform: none; }
   .sec { padding: 56px 20px; }
-  .tabs a { font-size: 11px; letter-spacing: 0.12em; }
+  .tabs a { font-size: 13px; letter-spacing: 0.12em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -550,9 +570,11 @@ footer {
 <section class="sec" id="research">
   <h2><span>02</span>research</h2>
 
+  <p class="fil" aria-label="filter publications"><button type="button" class="on">all</button><button type="button">first author</button></p>
+
   <h3 class="yr">2026</h3>
   <ol class="pubs">
-    <li><div class="pub">
+    <li class="fa"><div class="pub">
       <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
         <img src="assets/paper-hidra.png" alt="" loading="lazy" />
       </a>
@@ -562,7 +584,7 @@ footer {
         <p class="d">a drop-in replacement for the language-model head, built so vocabulary and weights can be updated at test time without slowing decoding down.</p>
       </div>
     </div></li>
-    <li><div class="pub">
+    <li class="fa"><div class="pub">
       <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
         <img src="assets/paper-agents.png" alt="" loading="lazy" />
       </a>
@@ -614,7 +636,7 @@ footer {
     </div></li>
   </ol>
 
-  <h3 class="yr">2025</h3>
+  <h3 class="yr nf">2025</h3>
   <ol class="pubs">
     <li><div class="pub">
       <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
@@ -628,7 +650,7 @@ footer {
     </div></li>
   </ol>
 
-  <h3 class="yr">2022</h3>
+  <h3 class="yr nf">2022</h3>
   <ol class="pubs">
     <li><div class="pub">
       <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
@@ -644,7 +666,7 @@ footer {
 
   <h3 class="yr">2021</h3>
   <ol class="pubs">
-    <li><div class="pub">
+    <li class="fa"><div class="pub">
       <a class="pub-img" href="https://doi.org/10.47611/jsrhs.v10i4.2106" aria-hidden="true" tabindex="-1">
         <img src="assets/paper-text2img.jpg" alt="" loading="lazy" />
       </a>
@@ -1183,22 +1205,28 @@ footer {
       function build() {
         var w = card.offsetWidth || 236, h = card.offsetHeight || 280;
         cv.width = w; cv.height = h;
-        var cell = 14, cols = Math.ceil(w / cell), rows = Math.ceil(h / cell), order = [];
-        for (var k = 0; k < cols * rows; k++) order.push(k);
-        for (var m = order.length - 1; m > 0; m--) {
-          var r = (Math.random() * (m + 1)) | 0, tmp = order[m]; order[m] = order[r]; order[r] = tmp;
+        var cell = 14, cols = Math.ceil(w / cell), rows = Math.ceil(h / cell);
+        /* blocks fill from the edge the card is exiting toward, jitter keeps the edge ragged */
+        var keys = [];
+        for (var k = 0; k < cols * rows; k++) keys.push({ i: k, j: (Math.random() - 0.5) * 0.9 });
+        function sorted(dir) {
+          return keys.slice().sort(function (a, b) {
+            var fa = (a.i % cols) / (cols - 1), fb = (b.i % cols) / (cols - 1);
+            return ((dir < 0 ? fa : 1 - fa) + a.j) - ((dir < 0 ? fb : 1 - fb) + b.j);
+          }).map(function (o) { return o.i; });
         }
-        vb = { ctx: cv.getContext("2d"), w: w, h: h, cell: cell, cols: cols, order: order, level: -1 };
+        vb = { ctx: cv.getContext("2d"), w: w, h: h, cell: cell, cols: cols, orderL: sorted(-1), orderR: sorted(1), level: -1, dir: 1 };
       }
-      function cover(f) {
+      function cover(f, dir) {
         if (!vb) build();
         var lvl = Math.round(f * LEVELS);
-        if (lvl === vb.level) return;
-        vb.level = lvl;
+        if (lvl === vb.level && dir === vb.dir) return;
+        vb.level = lvl; vb.dir = dir;
         vb.ctx.clearRect(0, 0, vb.w, vb.h);
-        var n = Math.round((lvl / LEVELS) * vb.order.length);
+        var order = dir < 0 ? vb.orderL : vb.orderR;
+        var n = Math.round((lvl / LEVELS) * order.length);
         for (var i = 0; i < n; i++) {
-          var idx = vb.order[i], x = (idx % vb.cols) * vb.cell, y = ((idx / vb.cols) | 0) * vb.cell;
+          var idx = order[i], x = (idx % vb.cols) * vb.cell, y = ((idx / vb.cols) | 0) * vb.cell;
           vb.ctx.fillStyle = "rgba(10, 16, 15, " + (0.94 + (idx % 3) * 0.02).toFixed(2) + ")";
           vb.ctx.fillRect(x, y, vb.cell + 0.5, vb.cell + 0.5);
         }
@@ -1206,13 +1234,29 @@ footer {
       var ths = []; for (var t = 0; t <= LEVELS; t++) ths.push(t / LEVELS);
       var vio = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
-          cover(1 - e.intersectionRatio);
+          var r = e.boundingClientRect, rb = e.rootBounds;
+          var mid = rb ? rb.left + rb.width / 2 : window.innerWidth / 2;
+          cover(1 - e.intersectionRatio, (r.left + r.width / 2) < mid ? -1 : 1);
           if (e.intersectionRatio > 0.9) light(card);
         });
       }, { threshold: ths });
       vio.observe(card);
     });
   }
+})();
+
+/* research filter: all / first author */
+(function () {
+  var sec = document.getElementById("research");
+  if (!sec) return;
+  var btns = sec.querySelectorAll(".fil button");
+  [].forEach.call(btns, function (b, i) {
+    b.addEventListener("click", function () {
+      [].forEach.call(btns, function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      sec.classList.toggle("ffa", i === 1);
+    });
+  });
 })();
 </script>
 </body>
