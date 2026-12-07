@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Satyajit Kumar</title>
+<meta name="description" content="Satyajit Kumar — ML researcher with a curiosity for everything." />
+<meta name="theme-color" content="#081849" />
+<meta property="og:title" content="Satyajit Kumar" />
+<meta property="og:description" content="ML researcher with a curiosity for everything." />
+<meta property="og:image" content="https://ammesatyajit.github.io/headshot.jpg" />
+<meta property="og:url" content="https://ammesatyajit.github.io/" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script>document.documentElement.classList.add("js");</script>
+<style>
+@font-face {
+  font-family: "Monoblock";
+  src: url("monoblock-vf.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+/* ---- Lapis Velvet Evening ----
+   #213885 lapis · #ECDFD2 cream · #5F3475 purple
+   #081849 navy  · #CCCACC fog   · #893172 velvet magenta */
+:root {
+  --navy: #081849;
+  --navy-deep: #050d2b;
+  --lapis: #213885;
+  --purple: #5f3475;
+  --magenta: #893172;
+  --cream: #ecdfd2;
+  --fog: #cccacc;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  color: var(--cream);
+  background:
+    radial-gradient(900px 620px at 50% 0%, rgba(33, 56, 133, 0.38), transparent 70%),
+    radial-gradient(760px 540px at 80% 30%, rgba(137, 49, 114, 0.1), transparent 70%),
+    radial-gradient(640px 520px at 14% 60%, rgba(95, 52, 117, 0.14), transparent 70%),
+    var(--navy-deep);
+  font-family: "Monoblock", ui-monospace, "SF Mono", Menlo, monospace;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+/* velvet grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection { background: var(--purple); color: var(--cream); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--lapis); outline-offset: 4px; border-radius: 2px; }
+
+/* ---- top bar ---- */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(20px, 4vw, 40px);
+  background: linear-gradient(to bottom, rgba(5, 13, 43, 0.92), rgba(5, 13, 43, 0));
+}
+.mark {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: rgba(236, 223, 210, 0.85);
+}
+.mark:hover { color: var(--cream); }
+.tabs a {
+  margin-left: clamp(14px, 2.6vw, 26px);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: rgba(204, 202, 204, 0.6);
+  transition: color 0.18s ease;
+}
+.tabs a:hover { color: var(--cream); }
+
+/* ---- hero ---- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 136px 24px 76px;
+}
+.center {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(36px, 6vw, 72px);
+  max-width: 980px;
+}
+canvas#fx {
+  position: absolute;
+  inset: -48px;
+  width: calc(100% + 96px);
+  height: calc(100% + 96px);
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+.portrait {
+  flex-shrink: 0;
+  width: clamp(150px, 20vw, 210px);
+  height: clamp(150px, 20vw, 210px);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 1px rgba(236, 223, 210, 0.16),
+    0 0 0 7px rgba(33, 56, 133, 0.22),
+    0 24px 70px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(137, 49, 114, 0.12);
+}
+.text { position: relative; max-width: 600px; text-align: left; }
+h1 {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(38px, 5.2vw, 66px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  cursor: pointer;
+}
+.tagline {
+  margin: 18px 0 0;
+  font-weight: 400;
+  font-size: clamp(15px, 1.9vw, 18px);
+  line-height: 1.55;
+  color: var(--fog);
+}
+/* ---- social icon rail, pinned left ---- */
+.rail {
+  position: fixed;
+  left: clamp(18px, 3vw, 40px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  z-index: 5;
+}
+.rail::before, .rail::after {
+  content: "";
+  width: 1px;
+  height: 56px;
+}
+.rail::before { background: linear-gradient(to bottom, transparent, rgba(95, 52, 117, 0.75)); }
+.rail::after { background: linear-gradient(to top, transparent, rgba(95, 52, 117, 0.75)); }
+.rail a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: rgba(204, 202, 204, 0.55);
+  transition: color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+.rail a:hover {
+  color: var(--cream);
+  background: rgba(137, 49, 114, 0.18);
+  transform: translateX(3px);
+}
+.rail svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+
+/* ---- sections ---- */
+.sec {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 76px 24px;
+}
+.sec h2 {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(204, 202, 204, 0.75);
+}
+.sec h2 span { color: var(--magenta); font-weight: 700; letter-spacing: 0.06em; }
+.rows { list-style: none; margin: 20px 0 0; padding: 0; }
+.rows li:first-child .row { border-top: 1px solid rgba(236, 223, 210, 0.08); }
+.row {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  padding: 18px 10px 18px 2px;
+  border-bottom: 1px solid rgba(236, 223, 210, 0.08);
+  transition: background 0.18s ease;
+}
+.row .n {
+  font-size: 11px;
+  padding-top: 3px;
+  color: rgba(204, 202, 204, 0.4);
+}
+.row .t {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgba(236, 223, 210, 0.92);
+  transition: color 0.18s ease;
+}
+.row .m {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: rgba(204, 202, 204, 0.5);
+}
+.row:hover { background: rgba(33, 56, 133, 0.16); }
+.row:hover .t { color: var(--cream); }
+.links { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.links a {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  padding: 4px 11px;
+  border: 1px solid rgba(236, 223, 210, 0.16);
+  border-radius: 999px;
+  color: rgba(204, 202, 204, 0.6);
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.links a:hover {
+  color: var(--cream);
+  border-color: rgba(137, 49, 114, 0.8);
+  background: rgba(137, 49, 114, 0.16);
+}
+.more { margin: 22px 0 0; font-size: 12px; letter-spacing: 0.06em; }
+.more a { color: rgba(204, 202, 204, 0.55); transition: color 0.18s ease; }
+.more a:hover { color: var(--cream); }
+.more a + a { margin-left: 18px; }
+
+/* ---- built cards ---- */
+.built { max-width: 1060px; }
+.cards {
+  margin: 26px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.cards .card {
+  flex: 0 1 238px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 26px 18px 20px;
+  border: 1px solid rgba(236, 223, 210, 0.09);
+  border-radius: 16px;
+  background: rgba(33, 56, 133, 0.10);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.cards .card:hover {
+  border-color: rgba(137, 49, 114, 0.5);
+  background: rgba(33, 56, 133, 0.18);
+}
+.card .logo { height: 46px; width: auto; margin-bottom: 14px; }
+.card h3 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0; color: rgba(236, 223, 210, 0.92); }
+.card .desc { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; letter-spacing: 0.03em; color: rgba(204, 202, 204, 0.55); }
+.card .links { justify-content: center; margin-top: 14px; gap: 15px; }
+.card .links a {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  display: inline-flex;
+  color: rgba(204, 202, 204, 0.55);
+  transition: color 0.18s ease;
+}
+.card .links a:hover { color: var(--cream); background: none; }
+.card .links svg { width: 17px; height: 17px; fill: currentColor; display: block; }
+.card .when {
+  margin: auto 0 0;
+  padding-top: 16px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(204, 202, 204, 0.42);
+}
+
+/* ---- publications ---- */
+.yr {
+  margin: 44px 0 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(236, 223, 210, 0.16);
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+}
+.yr:first-of-type { margin-top: 28px; }
+.pubs { list-style: none; margin: 0; padding: 0; }
+.pub.noimg { grid-template-columns: 1fr; }
+.pub {
+  display: grid;
+  grid-template-columns: 172px 1fr;
+  gap: 22px;
+  align-items: start;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(236, 223, 210, 0.08);
+}
+.pub-img {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(236, 223, 210, 0.14);
+  background: #fff;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.pub-img:hover { border-color: rgba(137, 49, 114, 0.7); transform: translateY(-2px); }
+.pub-img img { display: block; width: 100%; height: 114px; object-fit: cover; }
+.pub .t { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.45; }
+.pub .t a { color: rgba(236, 223, 210, 0.92); transition: color 0.18s ease; }
+.pub .t a:hover { color: var(--cream); }
+.pub .m { margin: 7px 0 0; font-size: 11.5px; letter-spacing: 0.06em; color: rgba(204, 202, 204, 0.5); }
+.pub .d { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: rgba(204, 202, 204, 0.62); }
+
+footer {
+  padding: 56px 24px 64px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(204, 202, 204, 0.35);
+}
+
+/* during the diffusion pass, the real pixels wait underneath */
+.js .fx-text { opacity: 0; }
+.js .revealed .fx-text { opacity: 1; animation: none; transition: opacity 0.3s ease; }
+/* failsafe: if the animation never runs, surface everything anyway */
+.js .fx-text { animation: failsafe 0s 5s forwards; }
+@keyframes failsafe { to { opacity: 1; transform: none; } }
+
+.js .rise { opacity: 0; transform: translateY(10px); }
+.js .rail.rise { transform: translateY(-50%) translateX(-14px); }
+.js .topbar.rise { transform: translateY(-10px); }
+.js .revealed .rise {
+  opacity: 1;
+  transform: none;
+  animation: none; /* the 5s failsafe would otherwise re-fire and knock the rail off its -50% translate */
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.js .revealed .rail.rise { transform: translateY(-50%); transition-delay: 0.15s; }
+.js .revealed .topbar.rise { transition-delay: 0.1s; }
+.js .revealed .current { transition-delay: 0.25s; }
+.js .rise { animation: failsafe 0s 5s forwards; }
+
+/* sections drift in on scroll */
+.js .sec {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
+  animation: failsafe 0s 5s forwards;
+}
+.js .sec.vis { opacity: 1; transform: none; animation: none; }
+
+@media (max-width: 760px) {
+  .hero { padding: 108px 24px 52px; }
+  .cards {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin: 26px -20px 0;
+    padding: 4px 20px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 20px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .cards::-webkit-scrollbar { display: none; }
+  .cards .card { flex: 0 0 236px; scroll-snap-align: start; }
+  .pub { grid-template-columns: 1fr; gap: 14px; }
+  .pub-img img { height: auto; max-height: 220px; }
+  .center { flex-direction: column; text-align: center; gap: 30px; }
+  .text { text-align: center; }
+  .portrait { width: 132px; height: 132px; }
+  h1 { font-size: clamp(30px, 8.6vw, 48px); }
+  .rail {
+    position: static;
+    transform: none;
+    flex-direction: row;
+    gap: 14px;
+    margin-top: 40px;
+  }
+  .rail::before, .rail::after { width: 44px; height: 1px; align-self: center; }
+  .rail::before { background: linear-gradient(to right, transparent, rgba(95, 52, 117, 0.75)); }
+  .rail::after { background: linear-gradient(to left, transparent, rgba(95, 52, 117, 0.75)); }
+  .rail a:hover { transform: translateY(-3px); }
+  .js .rail.rise { transform: translateY(10px); }
+  .js .revealed .rail.rise { transform: none; }
+  .sec { padding: 56px 20px; }
+  .tabs a { font-size: 11px; letter-spacing: 0.12em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .fx-text, .js .rise, .js .sec { opacity: 1 !important; transform: none !important; animation: none; transition: none; }
+  .js .rail.rise { transform: translateY(-50%) !important; }
+  canvas#fx { display: none; }
+  html { scroll-behavior: auto; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+  .js .rail.rise { transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar rise">
+  <a class="mark" href="#top" aria-label="Back to top">sk</a>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#work">built</a>
+    <a href="#research">research</a>
+    <a href="#writing">writing</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <main class="center" id="center">
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <img class="portrait fx-text" id="portrait" src="headshot.jpg" alt="Satyajit Kumar" width="210" height="210" />
+    <div class="text">
+      <h1 class="fx-text" id="name" title="↻ resample">Satyajit Kumar</h1>
+      <p class="tagline fx-text" id="tagline">I am an ML researcher with a curiosity for everything.</p>
+    </div>
+  </main>
+
+  <nav class="rail rise" aria-label="Profiles">
+    <a href="https://github.com/ammesatyajit" rel="me" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+    </a>
+    <a href="https://scholar.google.com/citations?user=eqvXWmgAAAAJ&amp;hl=en" rel="me" aria-label="Google Scholar" title="Google Scholar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.749-6.758 4.269ZM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z" /></svg>
+    </a>
+    <a href="https://huggingface.co/ammesatyajit" rel="me" aria-label="Hugging Face" title="Hugging Face">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624" /></svg>
+    </a>
+    <a href="https://ammesatyajit.medium.com/" rel="me" aria-label="Medium" title="Medium">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75S24 8.83 24 12z" /></svg>
+    </a>
+    <a href="https://x.com/ammesatyajit" rel="me" aria-label="X" title="X">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" /></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/ammesatyajit" rel="me" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
+    </a>
+  </nav>
+</section>
+
+<section class="sec built" id="work">
+  <h2><span>01</span>things i&rsquo;ve built in the open</h2>
+  <div class="cards">
+    <article class="card">
+      <img class="logo" src="assets/logo-cactus.png" alt="Cactus Compute" />
+      <h3>Cactus Hybrid</h3>
+      <p class="desc">post-trained models that know when they&rsquo;re wrong and ask the cloud</p>
+      <p class="links">
+        <a href="https://cactuscompute.com/hybrid" aria-label="site" title="site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" /></svg></a>
+        <a href="https://github.com/cactus-compute/cactus-hybrid" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg></a>
+        <a href="https://huggingface.co/Cactus-Compute/gemma-4-e2b-it-hybrid" aria-label="hugging face" title="hugging face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624" /></svg></a>
+      </p>
+      <p class="when">july 2026</p>
+    </article>
+    <article class="card">
+      <img class="logo" src="assets/logo-bruin.png" alt="Bruin AI" />
+      <h3>Bruin AI</h3>
+      <p class="desc">UCLA&rsquo;s premier AI organization · student-led nonprofit</p>
+      <p class="links">
+        <a href="https://bruinai.org/" aria-label="site" title="site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" /></svg></a>
+      </p>
+      <p class="when">led 2025&ndash;2026</p>
+    </article>
+    <article class="card">
+      <img class="logo" src="assets/logo-hourglass.png" alt="Hourglass" />
+      <h3>Hourglass</h3>
+      <p class="desc">iMessage search for macOS that actually works</p>
+      <p class="links">
+        <a href="https://ammesatyajit.github.io/hourglass/" aria-label="site" title="site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" /></svg></a>
+        <a href="https://github.com/ammesatyajit/hourglass" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg></a>
+      </p>
+      <p class="when">2026 · ongoing</p>
+    </article>
+    <article class="card">
+      <img class="logo" src="assets/logo-videobert.png" alt="VideoBERT" />
+      <h3>VideoBERT</h3>
+      <p class="desc">reproduction of the VideoBERT paper for video prediction · 135★</p>
+      <p class="links">
+        <a href="https://github.com/ammesatyajit/VideoBERT" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg></a>
+      </p>
+      <p class="when">2020</p>
+    </article>
+  </div>
+  <p class="more" style="text-align: center;"><a href="https://github.com/ammesatyajit">everything else →</a></p>
+</section>
+
+<section class="sec" id="research">
+  <h2><span>02</span>research</h2>
+
+  <h3 class="yr">2026</h3>
+  <ol class="pubs">
+    <li><div class="pub">
+      <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
+        <img src="assets/paper-hidra.png" alt="" loading="lazy" />
+      </a>
+      <div>
+        <p class="t"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">HiDRA: A Blazing Fast LM-Head Replacement</a></p>
+        <p class="m">first author · Workshop on Test-Time Updates @ ICLR, main track</p>
+        <p class="d">a drop-in replacement for the language-model head, built so vocabulary and weights can be updated at test time without slowing decoding down.</p>
+      </div>
+    </div></li>
+    <li><div class="pub">
+      <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
+        <img src="assets/paper-agents.png" alt="" loading="lazy" />
+      </a>
+      <div>
+        <p class="t"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">What Should Coding Agents Remember? Selective Retrieval of Validated Repair Experience</a></p>
+        <p class="m">second author · NeurIPS</p>
+        <p class="d">when should a coding agent reuse a past fix? retrieval that proposes validated repair episodes, verifies the best one — and abstains otherwise.</p>
+      </div>
+    </div></li>
+    <li><div class="pub">
+      <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
+        <img src="assets/paper-tace.png" alt="" loading="lazy" />
+      </a>
+      <div>
+        <p class="t"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">TACE: Token-Aware Chunked Encoding</a></p>
+        <p class="m">New Frontiers in Associative Memories @ ICLR</p>
+        <p class="d">encoding long inputs in chunks that stay aware of token structure, for memory that scales.</p>
+      </div>
+    </div></li>
+    <li><div class="pub">
+      <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
+        <img src="assets/paper-attnonly.png" alt="" loading="lazy" />
+      </a>
+      <div>
+        <p class="t"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">A Controlled Study of Attention-Only Transformers</a></p>
+        <p class="m">arXiv</p>
+        <p class="d">delete the feed-forward network and match parameters, FLOPs and depth: at matched parameter count the gap nearly vanishes — attention does the rest.</p>
+      </div>
+    </div></li>
+    <li><div class="pub">
+      <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
+        <img src="assets/paper-quant.png" alt="" loading="lazy" />
+      </a>
+      <div>
+        <p class="t"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">Whole-Model Quantization Below 4 Bits Per Weight for On-Device Multimodal Models</a></p>
+        <p class="m">NeurIPS</p>
+        <p class="d">pushing every weight of an on-device multimodal model below 4 bits, nothing left in high precision.</p>
+      </div>
+    </div></li>
+    <li><div class="pub">
+      <a class="pub-img" href="https://neurips.cc/virtual/2026/173760" aria-hidden="true" tabindex="-1">
+        <img src="assets/paper-attnwidth.png" alt="" loading="lazy" />
+      </a>
+      <div>
+        <p class="t"><a href="https://neurips.cc/virtual/2026/173760">How Wide Is Attention? Measuring Its Effective Width in Tokens</a></p>
+        <p class="m">LCFM @ NeurIPS</p>
+        <p class="d">how many KV-cache tokens does an attention head actually use? effective width grows with context length — then strongly decelerates.</p>
+      </div>
+    </div></li>
+  </ol>
+
+  <h3 class="yr">2025</h3>
+  <ol class="pubs">
+    <li><div class="pub">
+      <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
+        <img src="assets/paper-longcovid.png" alt="" loading="lazy" />
+      </a>
+      <div>
+        <p class="t"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">Longitudinal wearable sensor data enhance precision of Long COVID detection</a></p>
+        <p class="m">PLOS Digital Health</p>
+        <p class="d">week-by-week heart-rate and step data from wearables, paired with symptom surveys, sharpen detection of Long COVID.</p>
+      </div>
+    </div></li>
+  </ol>
+
+  <h3 class="yr">2022</h3>
+  <ol class="pubs">
+    <li><div class="pub">
+      <a class="pub-img" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ" aria-hidden="true" tabindex="-1">
+        <img src="assets/paper-somoformer.png" alt="" loading="lazy" />
+      </a>
+      <div>
+        <p class="t"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">Somoformer: Multi-person Pose Forecasting with Transformers</a></p>
+        <p class="m">arXiv · 36 citations</p>
+        <p class="d">one transformer forecasts motion for everyone in the scene at once, learning the social interaction between people instead of predicting each alone.</p>
+      </div>
+    </div></li>
+  </ol>
+
+  <h3 class="yr">2021</h3>
+  <ol class="pubs">
+    <li><div class="pub">
+      <a class="pub-img" href="https://doi.org/10.47611/jsrhs.v10i4.2106" aria-hidden="true" tabindex="-1">
+        <img src="assets/paper-text2img.jpg" alt="" loading="lazy" />
+      </a>
+      <div>
+        <p class="t"><a href="https://doi.org/10.47611/jsrhs.v10i4.2106">A Picture is Worth a Thousand Words: Generating Images from Text with Cross-Modal Transformers and VAEs</a></p>
+        <p class="m">sole author · Journal of Student Research · november</p>
+        <p class="d">generating images from captions with cross-modal transformers and VQ-VAEs — written solo, in high school, the year DALL-E came out.</p>
+        <p class="links">
+          <a href="https://doi.org/10.47611/jsrhs.v10i4.2106">paper</a>
+          <a href="https://github.com/ammesatyajit/text2img">code</a>
+        </p>
+      </div>
+    </div></li>
+  </ol>
+
+  <p class="more"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">all publications →</a><a href="https://openreview.net/profile?id=~Satyajit_Kumar1">openreview →</a></p>
+</section>
+
+<section class="sec" id="writing">
+  <h2><span>03</span>writing</h2>
+  <ol class="rows">
+    <li><a class="row" href="https://ammesatyajit.medium.com/a-comprehensive-guide-to-transformers-part-1-the-encoder-187f6b58bce0">
+      <span class="n">01</span>
+      <span>
+        <p class="t">A Comprehensive Guide to Transformers, Part 1: The Encoder</p>
+        <p class="m">medium · 2021</p>
+      </span>
+    </a></li>
+    <li><a class="row" href="https://ammesatyajit.medium.com/an-explanation-of-k-means-and-two-of-its-offshoots-69487110c7c4">
+      <span class="n">02</span>
+      <span>
+        <p class="t">An Explanation of K-means and Two of Its Offshoots</p>
+        <p class="m">medium · 2021</p>
+      </span>
+    </a></li>
+    <li><a class="row" href="https://ammesatyajit.medium.com/a-crash-course-on-vaes-vq-vaes-and-vae-gans-3fdcc40b059e">
+      <span class="n">03</span>
+      <span>
+        <p class="t">A Crash Course on VAEs, VQ-VAEs, and VAE-GANs</p>
+        <p class="m">medium · 2020</p>
+      </span>
+    </a></li>
+    <li><a class="row" href="https://ammesatyajit.medium.com/words-against-weapons-the-triumph-of-churchills-leadership-514130e1eada">
+      <span class="n">04</span>
+      <span>
+        <p class="t">Words Against Weapons: The Triumph of Churchill&rsquo;s Leadership</p>
+        <p class="m">medium · 2020</p>
+      </span>
+    </a></li>
+    <li><a class="row" href="https://ammesatyajit.medium.com/say-hi-to-stanford-hai-6af118bb8d78">
+      <span class="n">05</span>
+      <span>
+        <p class="t">Say Hi to Stanford HAI!</p>
+        <p class="m">medium · 2019 · age 13</p>
+      </span>
+    </a></li>
+  </ol>
+  <p class="more"><a href="https://ammesatyajit.medium.com/">all posts on medium →</a></p>
+</section>
+
+<footer>© 2026 satyajit kumar</footer>
+
+<script>
+(function () {
+  "use strict";
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canvas = document.getElementById("fx");
+  var portrait = document.getElementById("portrait");
+
+  function revealNow() { document.body.classList.add("revealed"); canvas.style.opacity = "0"; }
+  if (reduced || !canvas.getContext) { revealNow(); return; }
+
+  var PALETTE = ["#213885", "#5f3475", "#893172", "#ecdfd2", "#cccacc"].map(function (h) {
+    return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  });
+  // weight the noise toward the jewel tones; cream/fog appear as sparks
+  var WEIGHTS = [0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 4];
+
+  var ctx = canvas.getContext("2d");
+  var mask = document.createElement("canvas");
+  var mctx = mask.getContext("2d", { willReadFrequently: false });
+  var low = document.createElement("canvas");
+  var lctx = low.getContext("2d", { willReadFrequently: true });
+
+  var DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+  var STEPS = 8;      // few chunky denoising steps
+  var STEP_MS = 100;  // each step holds, so the jumps read as discrete
+  var box = null, running = false;
+
+  // split an element's single text node into rendered lines (text + line box)
+  function lines(el) {
+    var node = el.firstChild, text = node.textContent, out = [], range = document.createRange();
+    var words = [], re = /\S+/g, m;
+    while ((m = re.exec(text))) words.push([m.index, m.index + m[0].length]);
+    var cur = null;
+    for (var i = 0; i < words.length; i++) {
+      range.setStart(node, words[i][0]); range.setEnd(node, words[i][1]);
+      var r = range.getBoundingClientRect(), top = Math.round(r.top);
+      if (!cur || Math.abs(top - cur.top) > 2) {
+        cur = { top: top, rect: { left: r.left, right: r.right, top: r.top, bottom: r.bottom },
+                text: text.slice(words[i][0], words[i][1]) };
+        out.push(cur);
+      } else {
+        cur.rect.right = Math.max(cur.rect.right, r.right);
+        cur.rect.bottom = Math.max(cur.rect.bottom, r.bottom);
+        cur.text += " " + text.slice(words[i][0], words[i][1]);
+      }
+    }
+    var cs = getComputedStyle(el);
+    for (var j = 0; j < out.length; j++) {
+      out[j].font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+      out[j].spacing = cs.letterSpacing;
+    }
+    return out;
+  }
+
+  function buildMask() {
+    box = canvas.getBoundingClientRect();
+    canvas.width = mask.width = Math.round(box.width * DPR);
+    canvas.height = mask.height = Math.round(box.height * DPR);
+    mctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    mctx.clearRect(0, 0, box.width, box.height);
+
+    // the portrait denoises too — clipped to its circle
+    if (portrait.complete && portrait.naturalWidth) {
+      var pr = portrait.getBoundingClientRect();
+      var cx = pr.left + pr.width / 2 - box.left, cy = pr.top + pr.height / 2 - box.top;
+      mctx.save();
+      mctx.beginPath();
+      mctx.arc(cx, cy, pr.width / 2, 0, Math.PI * 2);
+      mctx.clip();
+      mctx.drawImage(portrait, pr.left - box.left, pr.top - box.top, pr.width, pr.height);
+      mctx.restore();
+    }
+
+    mctx.fillStyle = "#ecdfd2";
+    mctx.textAlign = "center";
+    mctx.textBaseline = "middle";
+    var all = lines(document.getElementById("name")).concat(lines(document.getElementById("tagline")));
+    for (var i = 0; i < all.length; i++) {
+      var L = all[i], r = L.rect;
+      mctx.font = L.font;
+      if ("letterSpacing" in mctx) mctx.letterSpacing = L.spacing === "normal" ? "0px" : L.spacing;
+      mctx.fillText(L.text, (r.left + r.right) / 2 - box.left, (r.top + r.bottom) / 2 - box.top);
+    }
+  }
+
+  // one fixed corruption sample per step; noise touches only glyph/portrait pixels
+  function drawStep(s) {
+    var ease = 0.5 - 0.5 * Math.cos(Math.PI * (s / STEPS)); // cosine schedule, like a good sampler
+    var noise = 1 - ease;
+
+    var lw = Math.max(28, Math.round(mask.width * (0.07 + 0.48 * ease)));
+    var lh = Math.max(12, Math.round(mask.height * lw / mask.width));
+    if (low.width !== lw) { low.width = lw; low.height = lh; }
+    lctx.clearRect(0, 0, lw, lh);
+    lctx.drawImage(mask, 0, 0, lw, lh);
+
+    var img = lctx.getImageData(0, 0, lw, lh), d = img.data;
+    var pGlyph = noise * 0.92, c;
+    for (var i = 0; i < d.length; i += 4) {
+      if (d[i + 3] > 12 && Math.random() < pGlyph) {
+        c = PALETTE[WEIGHTS[(Math.random() * WEIGHTS.length) | 0]];
+        d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2];
+        d[i + 3] = d[i + 3] * (0.6 + 0.4 * Math.random());
+      }
+    }
+    lctx.putImageData(img, 0, 0);
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.imageSmoothingEnabled = ease > 0.55;
+    ctx.drawImage(low, 0, 0, canvas.width, canvas.height);
+  }
+
+  function frame(t0) {
+    var last = -1;
+    return function step(now) {
+      if (!running) return;
+      var s = Math.min(STEPS, Math.floor((now - t0) / STEP_MS));
+      if (s !== last) { last = s; if (s < STEPS) drawStep(s); }
+      if (s < STEPS) requestAnimationFrame(step);
+      else { running = false; revealNow(); }
+    };
+  }
+
+  function run() {
+    if (running) return;
+    try {
+      document.body.classList.remove("revealed");
+      canvas.style.transition = "none";
+      canvas.style.opacity = "1";
+      void canvas.offsetWidth; // flush so the fade-out transition doesn't swallow the jump to 1
+      canvas.style.transition = "";
+      buildMask();
+      running = true;
+      requestAnimationFrame(frame(performance.now()));
+    } catch (e) { running = false; revealNow(); }
+  }
+
+  var kicked = false;
+  function kickoff() { if (!kicked) { kicked = true; run(); } }
+  var ready = [];
+  if (document.fonts && document.fonts.ready) ready.push(document.fonts.ready);
+  if (!portrait.complete) ready.push(new Promise(function (res) {
+    portrait.addEventListener("load", res, { once: true });
+    portrait.addEventListener("error", res, { once: true });
+  }));
+  Promise.all(ready).then(kickoff);
+  setTimeout(kickoff, 2000); // don't wait forever on slow loads
+
+  document.getElementById("name").addEventListener("click", run);
+})();
+
+// sections drift in as they enter the viewport
+(function () {
+  "use strict";
+  var secs = document.querySelectorAll(".sec");
+  function showAll() { secs.forEach(function (s) { s.classList.add("vis"); }); }
+  try {
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.08 });
+      secs.forEach(function (s) { io.observe(s); });
+    } else { showAll(); }
+  } catch (e) { showAll(); }
+})();
+</script>
+</body>
+</html>
