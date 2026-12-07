@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Satyajit Kumar</title>
 <meta name="description" content="Satyajit Kumar — ML researcher with a curiosity for everything." />
-<meta name="theme-color" content="#081849" />
+<meta name="theme-color" content="#111a19" />
 <meta property="og:title" content="Satyajit Kumar" />
 <meta property="og:description" content="ML researcher with a curiosity for everything." />
 <meta property="og:image" content="https://ammesatyajit.github.io/headshot.jpg" />
@@ -20,16 +20,16 @@
   font-display: swap;
 }
 /* ---- Lapis Velvet Evening ----
-   #213885 lapis · #ECDFD2 cream · #5F3475 purple
-   #081849 navy  · #CCCACC fog   · #893172 velvet magenta */
+   #284139 lapis · #f8d794 cream · #4f6350 purple
+   #111a19 navy  · #c3cbb8 fog   · #b86830 velvet magenta */
 :root {
-  --navy: #081849;
-  --navy-deep: #050d2b;
-  --lapis: #213885;
-  --purple: #5f3475;
-  --magenta: #893172;
-  --cream: #ecdfd2;
-  --fog: #cccacc;
+  --navy: #111a19;
+  --navy-deep: #0a100f;
+  --lapis: #284139;
+  --purple: #4f6350;
+  --magenta: #b86830;
+  --cream: #f8d794;
+  --fog: #c3cbb8;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -39,9 +39,9 @@ body {
   margin: 0;
   color: var(--cream);
   background:
-    radial-gradient(900px 620px at 50% 0%, rgba(33, 56, 133, 0.38), transparent 70%),
-    radial-gradient(760px 540px at 80% 30%, rgba(137, 49, 114, 0.1), transparent 70%),
-    radial-gradient(640px 520px at 14% 60%, rgba(95, 52, 117, 0.14), transparent 70%),
+    radial-gradient(900px 620px at 50% 0%, rgba(40, 65, 57, 0.38), transparent 70%),
+    radial-gradient(760px 540px at 80% 30%, rgba(184, 104, 48, 0.1), transparent 70%),
+    radial-gradient(640px 520px at 14% 60%, rgba(79, 99, 80, 0.14), transparent 70%),
     var(--navy-deep);
   font-family: "Monoblock", ui-monospace, "SF Mono", Menlo, monospace;
   -webkit-font-smoothing: antialiased;
@@ -69,20 +69,20 @@ a:focus-visible { outline: 2px solid var(--lapis); outline-offset: 4px; border-r
   align-items: center;
   justify-content: space-between;
   padding: 16px clamp(20px, 4vw, 40px);
-  background: linear-gradient(to bottom, rgba(5, 13, 43, 0.92), rgba(5, 13, 43, 0));
+  background: linear-gradient(to bottom, rgba(10, 16, 15, 0.92), rgba(10, 16, 15, 0));
 }
 .mark {
   font-weight: 700;
   font-size: 13px;
   letter-spacing: 0.06em;
-  color: rgba(236, 223, 210, 0.85);
+  color: rgba(248, 215, 148, 0.85);
 }
 .mark:hover { color: var(--cream); }
 .tabs a {
   margin-left: clamp(14px, 2.6vw, 26px);
   font-size: 12px;
   letter-spacing: 0.16em;
-  color: rgba(204, 202, 204, 0.6);
+  color: rgba(195, 203, 184, 0.6);
   transition: color 0.18s ease;
 }
 .tabs a:hover { color: var(--cream); }
@@ -118,10 +118,10 @@ canvas#fx {
   border-radius: 50%;
   object-fit: cover;
   box-shadow:
-    0 0 0 1px rgba(236, 223, 210, 0.16),
-    0 0 0 7px rgba(33, 56, 133, 0.22),
+    0 0 0 1px rgba(248, 215, 148, 0.16),
+    0 0 0 7px rgba(40, 65, 57, 0.22),
     0 24px 70px rgba(0, 0, 0, 0.5),
-    0 0 60px rgba(137, 49, 114, 0.12);
+    0 0 60px rgba(184, 104, 48, 0.12);
 }
 .text { position: relative; max-width: 600px; text-align: left; }
 h1 {
@@ -157,20 +157,20 @@ h1 {
   width: 1px;
   height: 56px;
 }
-.rail::before { background: linear-gradient(to bottom, transparent, rgba(95, 52, 117, 0.75)); }
-.rail::after { background: linear-gradient(to top, transparent, rgba(95, 52, 117, 0.75)); }
+.rail::before { background: linear-gradient(to bottom, transparent, rgba(79, 99, 80, 0.75)); }
+.rail::after { background: linear-gradient(to top, transparent, rgba(79, 99, 80, 0.75)); }
 .rail a {
   display: grid;
   place-items: center;
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  color: rgba(204, 202, 204, 0.55);
+  color: rgba(195, 203, 184, 0.55);
   transition: color 0.18s ease, background 0.18s ease, transform 0.18s ease;
 }
 .rail a:hover {
   color: var(--cream);
-  background: rgba(137, 49, 114, 0.18);
+  background: rgba(184, 104, 48, 0.18);
   transform: translateX(3px);
 }
 .rail svg { width: 18px; height: 18px; fill: currentColor; display: block; }
@@ -191,56 +191,56 @@ h1 {
   font-size: 13px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(204, 202, 204, 0.75);
+  color: rgba(195, 203, 184, 0.75);
 }
 .sec h2 span { color: var(--magenta); font-weight: 700; letter-spacing: 0.06em; }
 .rows { list-style: none; margin: 20px 0 0; padding: 0; }
-.rows li:first-child .row { border-top: 1px solid rgba(236, 223, 210, 0.08); }
+.rows li:first-child .row { border-top: 1px solid rgba(248, 215, 148, 0.08); }
 .row {
   display: grid;
   grid-template-columns: 38px 1fr;
   padding: 18px 10px 18px 2px;
-  border-bottom: 1px solid rgba(236, 223, 210, 0.08);
+  border-bottom: 1px solid rgba(248, 215, 148, 0.08);
   transition: background 0.18s ease;
 }
 .row .n {
   font-size: 11px;
   padding-top: 3px;
-  color: rgba(204, 202, 204, 0.4);
+  color: rgba(195, 203, 184, 0.4);
 }
 .row .t {
   margin: 0;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.4;
-  color: rgba(236, 223, 210, 0.92);
+  color: rgba(248, 215, 148, 0.92);
   transition: color 0.18s ease;
 }
 .row .m {
   margin: 6px 0 0;
   font-size: 11.5px;
   letter-spacing: 0.06em;
-  color: rgba(204, 202, 204, 0.5);
+  color: rgba(195, 203, 184, 0.5);
 }
-.row:hover { background: rgba(33, 56, 133, 0.16); }
+.row:hover { background: rgba(40, 65, 57, 0.16); }
 .row:hover .t { color: var(--cream); }
 .links { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .links a {
   font-size: 10.5px;
   letter-spacing: 0.1em;
   padding: 4px 11px;
-  border: 1px solid rgba(236, 223, 210, 0.16);
+  border: 1px solid rgba(248, 215, 148, 0.16);
   border-radius: 999px;
-  color: rgba(204, 202, 204, 0.6);
+  color: rgba(195, 203, 184, 0.6);
   transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
 }
 .links a:hover {
   color: var(--cream);
-  border-color: rgba(137, 49, 114, 0.8);
-  background: rgba(137, 49, 114, 0.16);
+  border-color: rgba(184, 104, 48, 0.8);
+  background: rgba(184, 104, 48, 0.16);
 }
 .more { margin: 22px 0 0; font-size: 12px; letter-spacing: 0.06em; }
-.more a { color: rgba(204, 202, 204, 0.55); transition: color 0.18s ease; }
+.more a { color: rgba(195, 203, 184, 0.55); transition: color 0.18s ease; }
 .more a:hover { color: var(--cream); }
 .more a + a { margin-left: 18px; }
 
@@ -260,18 +260,18 @@ h1 {
   align-items: center;
   text-align: center;
   padding: 26px 18px 20px;
-  border: 1px solid rgba(236, 223, 210, 0.09);
+  border: 1px solid rgba(248, 215, 148, 0.09);
   border-radius: 16px;
-  background: rgba(33, 56, 133, 0.10);
+  background: rgba(40, 65, 57, 0.10);
   transition: border-color 0.18s ease, background 0.18s ease;
 }
 .cards .card:hover {
-  border-color: rgba(137, 49, 114, 0.5);
-  background: rgba(33, 56, 133, 0.18);
+  border-color: rgba(184, 104, 48, 0.5);
+  background: rgba(40, 65, 57, 0.18);
 }
 .card .logo { height: 46px; width: auto; margin-bottom: 14px; }
-.card h3 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0; color: rgba(236, 223, 210, 0.92); }
-.card .desc { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; letter-spacing: 0.03em; color: rgba(204, 202, 204, 0.55); }
+.card h3 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0; color: rgba(248, 215, 148, 0.92); }
+.card .desc { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; letter-spacing: 0.03em; color: rgba(195, 203, 184, 0.55); }
 .card .links { justify-content: center; margin-top: 14px; gap: 15px; }
 .card .links a {
   padding: 0;
@@ -279,7 +279,7 @@ h1 {
   border-radius: 0;
   background: none;
   display: inline-flex;
-  color: rgba(204, 202, 204, 0.55);
+  color: rgba(195, 203, 184, 0.55);
   transition: color 0.18s ease;
 }
 .card .links a:hover { color: var(--cream); background: none; }
@@ -290,14 +290,14 @@ h1 {
   font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(204, 202, 204, 0.42);
+  color: rgba(195, 203, 184, 0.42);
 }
 
 /* ---- publications ---- */
 .yr {
   margin: 44px 0 0;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(236, 223, 210, 0.16);
+  border-bottom: 1px solid rgba(248, 215, 148, 0.16);
   font-size: clamp(24px, 3vw, 30px);
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -312,30 +312,30 @@ h1 {
   gap: 22px;
   align-items: start;
   padding: 24px 0;
-  border-bottom: 1px solid rgba(236, 223, 210, 0.08);
+  border-bottom: 1px solid rgba(248, 215, 148, 0.08);
 }
 .pub-img {
   display: block;
   border-radius: 10px;
   overflow: hidden;
-  border: 1px solid rgba(236, 223, 210, 0.14);
+  border: 1px solid rgba(248, 215, 148, 0.14);
   background: #fff;
   transition: border-color 0.18s ease, transform 0.18s ease;
 }
-.pub-img:hover { border-color: rgba(137, 49, 114, 0.7); transform: translateY(-2px); }
+.pub-img:hover { border-color: rgba(184, 104, 48, 0.7); transform: translateY(-2px); }
 .pub-img img { display: block; width: 100%; height: 114px; object-fit: cover; }
 .pub .t { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.45; }
-.pub .t a { color: rgba(236, 223, 210, 0.92); transition: color 0.18s ease; }
+.pub .t a { color: rgba(248, 215, 148, 0.92); transition: color 0.18s ease; }
 .pub .t a:hover { color: var(--cream); }
-.pub .m { margin: 7px 0 0; font-size: 11.5px; letter-spacing: 0.06em; color: rgba(204, 202, 204, 0.5); }
-.pub .d { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: rgba(204, 202, 204, 0.62); }
+.pub .m { margin: 7px 0 0; font-size: 11.5px; letter-spacing: 0.06em; color: rgba(195, 203, 184, 0.5); }
+.pub .d { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: rgba(195, 203, 184, 0.62); }
 
 footer {
   padding: 56px 24px 64px;
   text-align: center;
   font-size: 11px;
   letter-spacing: 0.12em;
-  color: rgba(204, 202, 204, 0.35);
+  color: rgba(195, 203, 184, 0.35);
 }
 
 /* during the diffusion pass, the real pixels wait underneath */
@@ -397,8 +397,8 @@ footer {
     margin-top: 40px;
   }
   .rail::before, .rail::after { width: 44px; height: 1px; align-self: center; }
-  .rail::before { background: linear-gradient(to right, transparent, rgba(95, 52, 117, 0.75)); }
-  .rail::after { background: linear-gradient(to left, transparent, rgba(95, 52, 117, 0.75)); }
+  .rail::before { background: linear-gradient(to right, transparent, rgba(79, 99, 80, 0.75)); }
+  .rail::after { background: linear-gradient(to left, transparent, rgba(79, 99, 80, 0.75)); }
   .rail a:hover { transform: translateY(-3px); }
   .js .rail.rise { transform: translateY(10px); }
   .js .revealed .rail.rise { transform: none; }
@@ -527,7 +527,7 @@ footer {
       </a>
       <div>
         <p class="t"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;hl=en&amp;user=eqvXWmgAAAAJ">What Should Coding Agents Remember? Selective Retrieval of Validated Repair Experience</a></p>
-        <p class="m">second author · NeurIPS</p>
+        <p class="m">co-first author (equal contribution) · NeurIPS</p>
         <p class="d">when should a coding agent reuse a past fix? retrieval that proposes validated repair episodes, verifies the best one — and abstains otherwise.</p>
       </div>
     </div></li>
@@ -676,7 +676,7 @@ footer {
   function revealNow() { document.body.classList.add("revealed"); canvas.style.opacity = "0"; }
   if (reduced || !canvas.getContext) { revealNow(); return; }
 
-  var PALETTE = ["#213885", "#5f3475", "#893172", "#ecdfd2", "#cccacc"].map(function (h) {
+  var PALETTE = ["#284139", "#4f6350", "#b86830", "#f8d794", "#c3cbb8"].map(function (h) {
     return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
   });
   // weight the noise toward the jewel tones; cream/fog appear as sparks
@@ -739,7 +739,7 @@ footer {
       mctx.restore();
     }
 
-    mctx.fillStyle = "#ecdfd2";
+    mctx.fillStyle = "#f8d794";
     mctx.textAlign = "center";
     mctx.textBaseline = "middle";
     var all = lines(document.getElementById("name")).concat(lines(document.getElementById("tagline")));
