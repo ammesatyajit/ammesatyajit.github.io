@@ -256,7 +256,6 @@ h1 {
 }
 .cards .card {
   position: relative;
-  overflow: hidden;
   flex: 0 1 238px;
   display: flex;
   flex-direction: column;
@@ -265,11 +264,13 @@ h1 {
   padding: 26px 18px 20px;
   border: 0;
   border-radius: 16px;
-  background: rgba(40, 65, 57, 0.10);
+  background: transparent;
 }
 .card > * { position: relative; z-index: 1; }
 .card canvas.glow, .card canvas.veil { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.card canvas.glow { z-index: 0; }
+.card canvas.glow { z-index: 0; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); }
+.card canvas.pix { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; image-rendering: pixelated; }
+.card.pix > *:not(canvas) { opacity: 0 !important; }
 .card canvas.veil { z-index: 3; }
 /* once diffused in, text stays bright */
 .card h3, .card .desc, .card .when, .card .stat, .card .links a { transition: color 0.5s steps(5); }
@@ -320,13 +321,10 @@ h1 {
 .cards .card:nth-child(2) { --d: 0.14s; }
 .cards .card:nth-child(3) { --d: 0.28s; }
 .cards .card:nth-child(4) { --d: 0.42s; }
-.js .built:not(.vis) .card { background: transparent; }
 .js .built:not(.vis) .card .logo { opacity: 0; filter: blur(14px); }
 .js .built:not(.vis) .card h3 { opacity: 0; }
-.js .built.vis .card { animation: cardIn 0.7s ease backwards; animation-delay: var(--d); }
 .js .built.vis .card .logo { animation: logoIn 0.9s ease backwards; animation-delay: calc(var(--d) + 0.18s); }
 .js .built.vis .card h3 { animation: fadeIn 0.6s ease backwards; animation-delay: calc(var(--d) + 0.34s); }
-@keyframes cardIn { from { background: transparent; } }
 @keyframes logoIn { from { opacity: 0; filter: blur(14px); } }
 @keyframes fadeIn { from { opacity: 0; } }
 
@@ -449,7 +447,6 @@ footer {
   .js .fx-text, .js .rise, .js .sec { opacity: 1 !important; transform: none !important; animation: none; transition: none; }
   .js .rail.rise { transform: translateY(-50%) !important; }
   .js .built .card, .js .built .card .logo, .js .built .card h3 { animation: none !important; opacity: 1 !important; filter: none !important; }
-  .js .built:not(.vis) .card { background: rgba(40, 65, 57, 0.10); }
   canvas#fx { display: none; }
   html { scroll-behavior: auto; }
 }
@@ -976,21 +973,34 @@ footer {
   function buildGlow(card) {
     var cv = document.createElement("canvas");
     cv.className = "glow";
-    var w = card.offsetWidth || 238, h = card.offsetHeight || 280;
+    var BLEED = 40;
+    var w = (card.offsetWidth || 238) + 2 * BLEED, h = (card.offsetHeight || 280) + 2 * BLEED;
     cv.width = w; cv.height = h;
     card.insertBefore(cv, card.firstChild);
     var cell = 12, cols = Math.ceil(w / cell), rows = Math.ceil(h / cell);
-    var cx = w / 2, cy = h / 2, maxD = Math.sqrt(cx * cx + cy * cy);
+    /* distances normalized to the old card rect; tendrils let streaks of cells reach past it */
+    var cx = w / 2, cy = h / 2;
+    var maxD = Math.sqrt(Math.pow((w - 2 * BLEED) / 2, 2) + Math.pow((h - 2 * BLEED) / 2, 2));
+    var tnd = [];
+    for (var k = 0; k < 6; k++) tnd.push({ ang: Math.random() * Math.PI * 2, w: 0.13 + Math.random() * 0.17, len: 0.22 + Math.random() * 0.38 });
     var cells = [];
     for (var gy = 0; gy < rows; gy++) for (var gx = 0; gx < cols; gx++) {
       var x = gx * cell + cell / 2, y = gy * cell + cell / 2;
       var d = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)) / maxD;
+      var ang = Math.atan2(y - cy, x - cx), boost = 0;
+      for (var q = 0; q < tnd.length; q++) {
+        var da = Math.abs(((ang - tnd[q].ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+        var b = tnd[q].len * Math.exp(-(da * da) / (2 * tnd[q].w * tnd[q].w));
+        if (b > boost) boost = b;
+      }
+      var de = Math.max(0, d - boost);
+      var ef = Math.min(1, Math.min(x, y, w - x, h - y) / 30);
       var r = Math.random();
       cells.push({
         x: gx * cell, y: gy * cell,
-        t: d + Math.random() * 0.26,
-        /* opacity falls off with radius, plus a little noise so it isn't strictly linear */
-        a: Math.max(0.006, 0.015 + 0.095 * Math.max(0, 1 - d * 0.85) + (Math.random() - 0.5) * 0.03),
+        t: de * 1.1 + Math.random() * 0.22,
+        /* radial falloff + noise, measured along tendril-shortened distance, tapered at canvas edge */
+        a: Math.max(0, 0.012 + 0.1 * Math.pow(Math.max(0, 1 - de * 0.9), 1.5) + (Math.random() - 0.5) * 0.025) * (0.25 + 0.75 * ef),
         c: r < 0.2 ? "184, 104, 48" : (r < 0.38 ? "96, 132, 112" : "248, 215, 148")
       });
     }
@@ -1002,7 +1012,7 @@ footer {
     g.ctx.clearRect(0, 0, g.w, g.h);
     for (var i = 0; i < g.cells.length; i++) {
       var c = g.cells[i];
-      if (c.t > frac) continue;
+      if (c.t > frac || c.a < 0.004) continue;
       if (flicker && Math.random() < 0.12) continue;
       g.ctx.fillStyle = "rgba(" + c.c + ", " + c.a.toFixed(3) + ")";
       g.ctx.fillRect(c.x, c.y, g.cell - 1, g.cell - 1);
@@ -1024,21 +1034,134 @@ footer {
     }, 55);
   }
 
+  /* unlit cards sit as a downsampled, noisy render of themselves; hover denoises them */
+  var PAL = [[40, 65, 57], [79, 99, 80], [184, 104, 48], [248, 215, 148], [195, 203, 184]];
+  function buildPreview(card) {
+    try {
+      var W = card.offsetWidth, H = card.offsetHeight;
+      if (!W || !H) return null;
+      var mask = document.createElement("canvas");
+      mask.width = W; mask.height = H;
+      var mctx = mask.getContext("2d");
+      var cr = card.getBoundingClientRect();
+      var logo = card.querySelector(".logo");
+      if (logo && logo.complete && logo.naturalWidth) {
+        var lr = logo.getBoundingClientRect();
+        try { mctx.drawImage(logo, lr.left - cr.left, lr.top - cr.top, lr.width, lr.height); } catch (e) {}
+      }
+      [].forEach.call(card.querySelectorAll("h3, .desc, .when, .stat .sp"), function (el) {
+        var st = getComputedStyle(el), r = el.getBoundingClientRect();
+        if (!r.width) return;
+        mctx.font = st.fontWeight + " " + st.fontSize + " " + st.fontFamily;
+        if ("letterSpacing" in mctx) mctx.letterSpacing = st.letterSpacing === "normal" ? "0px" : st.letterSpacing;
+        mctx.fillStyle = st.color;
+        mctx.textAlign = "center";
+        mctx.textBaseline = "middle";
+        var text = el.textContent.replace(/\s+/g, " ").trim();
+        if (st.textTransform === "uppercase") text = text.toUpperCase();
+        var words = text.split(" "), lines = [], cur = "";
+        for (var i = 0; i < words.length; i++) {
+          var t = cur ? cur + " " + words[i] : words[i];
+          if (mctx.measureText(t).width > r.width + 2 && cur) { lines.push(cur); cur = words[i]; }
+          else cur = t;
+        }
+        if (cur) lines.push(cur);
+        var lh = parseFloat(st.lineHeight);
+        if (!lh || isNaN(lh)) lh = parseFloat(st.fontSize) * 1.5;
+        var y0 = r.top - cr.top + (r.height - lines.length * lh) / 2 + lh / 2;
+        for (var j = 0; j < lines.length; j++) {
+          mctx.fillText(lines[j], r.left - cr.left + r.width / 2, y0 + j * lh);
+        }
+      });
+      [].forEach.call(card.querySelectorAll(".links a svg"), function (el) {
+        var r = el.getBoundingClientRect();
+        mctx.fillStyle = getComputedStyle(el.parentNode).color;
+        mctx.beginPath();
+        mctx.arc(r.left - cr.left + r.width / 2, r.top - cr.top + r.height / 2, r.width / 2, 0, 7);
+        mctx.fill();
+      });
+      var pix = document.createElement("canvas");
+      pix.className = "pix";
+      pix.width = W; pix.height = H;
+      card.appendChild(pix);
+      var low = document.createElement("canvas");
+      card._pix = { mask: mask, cv: pix, ctx: pix.getContext("2d"), low: low, lctx: low.getContext("2d"), W: W, H: H };
+      return card._pix;
+    } catch (e) { return null; }
+  }
+
+  function drawPix(P, ease) {
+    var lw = Math.max(16, Math.round(P.W * (0.06 + 0.5 * ease)));
+    var lh = Math.max(8, Math.round(P.H * lw / P.W));
+    if (P.low.width !== lw) { P.low.width = lw; P.low.height = lh; }
+    P.lctx.clearRect(0, 0, lw, lh);
+    P.lctx.drawImage(P.mask, 0, 0, lw, lh);
+    var noise = 1 - ease;
+    if (noise > 0.02) {
+      var img = P.lctx.getImageData(0, 0, lw, lh), d = img.data, pr = noise * 0.5, c;
+      for (var i = 0; i < d.length; i += 4) {
+        if (d[i + 3] > 12 && Math.random() < pr) {
+          c = PAL[(Math.random() * PAL.length) | 0];
+          d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2];
+        }
+      }
+      P.lctx.putImageData(img, 0, 0);
+    }
+    P.ctx.clearRect(0, 0, P.W, P.H);
+    P.ctx.imageSmoothingEnabled = false;
+    P.ctx.drawImage(P.low, 0, 0, P.W, P.H);
+  }
+
+  function pixelate(card) {
+    if (reduce || card.classList.contains("lit")) return;
+    var P = card._pix || buildPreview(card);
+    if (!P) return;
+    card.classList.add("pix");
+    drawPix(P, 0.12);
+  }
+
+  function depixelate(card, from, done) {
+    var P = card._pix;
+    if (!P || P.timer) { if (!P) done && done(); return; }
+    var steps = Math.max(3, Math.round(8 * (1 - from))), i = 0;
+    card.classList.add("pix");
+    P.cv.style.display = "";
+    P.timer = setInterval(function () {
+      i++;
+      drawPix(P, from + (1 - from) * (i / steps));
+      if (i >= steps) {
+        clearInterval(P.timer); P.timer = null;
+        card.classList.remove("pix");
+        P.cv.style.display = "none";
+        done && done();
+      }
+    }, 70);
+  }
+
   function light(card) {
     if (card.classList.contains("lit")) return;
     card.classList.add("lit");
-    if (reduce) return;
+    if (reduce) { card.classList.remove("pix"); return; }
     runGlow(card, 0);
-    [].forEach.call(card.querySelectorAll(".desc, .when, .stat span[id]"), function (el) {
-      scramble(el, 8);
+    depixelate(card, 0.12, function () {
+      [].forEach.call(card.querySelectorAll(".desc, .when, .stat span[id]"), function (el) {
+        scramble(el, 6);
+      });
     });
   }
 
   function replay(card) {
     if (!card.classList.contains("lit") || reduce) return;
     runGlow(card, 0.62);
-    [].forEach.call(card.querySelectorAll(".desc, .when"), function (el) { scramble(el, 5); });
+    depixelate(card, 0.6, function () {
+      [].forEach.call(card.querySelectorAll(".desc, .when"), function (el) { scramble(el, 4); });
+    });
   }
+
+  /* settle into the pixelated resting state once fonts and logos are in */
+  function initPix() { cards.forEach(pixelate); }
+  if (document.readyState === "complete") setTimeout(initPix, 60);
+  else window.addEventListener("load", function () { setTimeout(initPix, 60); });
 
   cards.forEach(function (card) {
     card.addEventListener("mouseenter", function () { light(card); });
