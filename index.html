@@ -145,6 +145,24 @@ h1 {
   line-height: 1.55;
   color: var(--fog);
 }
+.proud { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: proud; }
+.proud li { counter-increment: proud; margin-top: 10px; }
+.proud li:first-child { margin-top: 0; }
+.proud a {
+  position: relative;
+  display: block;
+  padding-left: 34px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--fog);
+  transition: color 0.18s ease;
+}
+.proud a::before { content: "0" counter(proud); position: absolute; left: 0; top: 4px; font-size: 11px; font-weight: 400; letter-spacing: 0.06em; color: rgba(195, 203, 184, 0.4); font-variant-numeric: tabular-nums; }
+.proud a::after { content: " →"; color: rgba(248, 215, 148, 0.45); }
+.proud a:hover { color: var(--cream); }
+.proud a:hover::after { color: var(--cream); }
+.proud b { font-weight: 600; color: rgba(248, 215, 148, 0.92); }
+.aside { margin: 20px 0 0; font-size: 13px; color: rgba(195, 203, 184, 0.55); }
 .say { margin: 18px 0 0; }
 .say a {
   display: inline-block;
@@ -483,9 +501,15 @@ footer {
   .portrait { width: 132px; height: 132px; }
   h1 { font-size: clamp(30px, 8.6vw, 48px); }
   .tagline { text-align: left; }
+  .proud, .aside { text-align: left; }
   .say { text-align: left; }
   .sec { padding: 56px 20px; }
   .tabs a { font-size: 13px; letter-spacing: 0.12em; }
+}
+
+@media (max-width: 420px) {
+  .tabs a { font-size: 12px; letter-spacing: 0.06em; margin-left: 0; }
+  .proud a { font-size: 13.5px; padding-left: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -506,6 +530,7 @@ footer {
   <a class="mark" href="#top" aria-label="Back to top">sk</a>
   <nav class="tabs" aria-label="Sections">
     <a href="#work">built</a>
+    <a href="results.html">results</a>
     <a href="#research">research</a>
     <a href="#writing">writing</a>
   </nav>
@@ -517,7 +542,14 @@ footer {
     <img class="portrait fx-text" id="portrait" src="headshot.jpg" alt="Satyajit Kumar" width="210" height="210" />
     <div class="text">
       <h1 class="fx-text" id="name" title="↻ resample">Satyajit Kumar</h1>
-      <p class="tagline fx-text" id="tagline">I'm an ML researcher who's been in the field since 2019. My current interests are post-training optimization, signal processing for BCIs, and mech interp. Back in high school, before LLMs, I wrote about various AI techniques. On the side, I surf, fold origami, and mix songs on Spotify.</p>
+      <p class="tagline fx-text" id="tagline">I love to do ML research. Here's what I'm most proud&nbsp;of:</p>
+      <ul class="proud fx-text">
+        <li><a href="results.html#r-handoff">I taught Gemma 4 to tell when it&rsquo;s probably wrong and hand off to the cloud: E2B matched Gemini Flash-Lite on common benchmarks while sending only <b>15&ndash;55% of queries</b> to Gemini Pro. The method is proven to work on Gemma, Qwen, and LFM.</a></li>
+        <li><a href="results.html#r-hidra">I replaced the LM head with a tree of binary splits for very resource-constrained decoding: the head runs <b>8&times; faster on CPU</b>, and I proved the optimal starting direction for each split.</a></li>
+        <li><a href="results.html#r-covid">I showed that heart-rate and step features from wearables significantly improve Long COVID detection.</a></li>
+        <li><a href="results.html#r-motion">I switched a transformer&rsquo;s tokens from time steps to joint trajectories for multi-person pose forecasting, and it was SOTA at the time.</a></li>
+      </ul>
+      <p class="aside fx-text">On the side, I surf, fold origami, and mix songs on Spotify.</p>
       <p class="say fx-text"><a href="#" id="say">send satyajit a message →</a></p>
     </div>
   </main>
@@ -593,6 +625,8 @@ footer {
   <p class="more" style="text-align: center;"><a href="https://github.com/ammesatyajit">everything else →</a></p>
 </section>
 
+
+
 <section class="sec" id="research">
   <h2><span>02</span>research</h2>
 
@@ -610,7 +644,7 @@ footer {
         <p class="d">a drop-in replacement for the language-model head, built so vocabulary and weights can be updated at test time without slowing decoding down.</p>
       </div>
     </div></li>
-    <li class="fa"><div class="pub">
+    <li class="fa" id="p-agents"><div class="pub">
       <a class="pub-img" href="https://openreview.net/forum?id=CLQRlplbRP" aria-hidden="true" tabindex="-1">
         <img src="assets/paper-agents.png" alt="" loading="lazy" />
       </a>
@@ -1293,5 +1327,7 @@ footer {
   });
 })();
 </script>
+
+
 </body>
 </html>
